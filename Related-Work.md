@@ -20,6 +20,11 @@ https://hexdocs.pm/ecto/Ecto.html
 https://github.com/korma/Korma (is http://www.sqlkorma.com/ gone for good?)
 * Appendable queries
 
+## Honey SQL (Clojure)
+https://github.com/jkk/honeysql
+* Appendable queries
+* Schemaless
+
 ## Slick (Scala)
 http://slick.lightbend.com/
 * Statically typed
