@@ -55,7 +55,7 @@ group by d.DepartmentId, d.DepartmentName
 ```
 If we look only at the expression `max(Course.Credits)` we do not really know what we are taking the maximum of. We have to continue reading the entire query to see that we are grouping by Department, and then we can understand `max(Course.Credits)` to mean "the maximum number of credits offered by any Course in the Department." This is not good. Whenever possible, we want to be able to look at an expression `e` and know what `e` means, without saying "it depends."
 
-(If you are thinking "`group by` is at least equally guilty here", I agree with you.)
+(If you are thinking "hang on, _group by_ is at least equally guilty here", I agree with you.)
 
 In Plisqin, that query can be written as follows.
 ```
