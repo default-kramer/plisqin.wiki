@@ -1,6 +1,6 @@
 ## Plisqin
 * Joins are values which can appear anywhere
-* Aggregates recognize grouped joins (but don't demand them)
+* Self-contained aggregates
 * Appendable queries
 * Racket as the host language
 * Schemaless first
@@ -28,7 +28,7 @@ https://github.com/jkk/honeysql
 ## Slick (Scala)
 http://slick.lightbend.com/
 * Statically typed
-* Aggregates work on collections: http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.
+* Self-contained aggregates: http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.
 * Schema is required
 
 ## Rezoom.SQL (F#)
@@ -38,4 +38,4 @@ https://rspeele.gitbooks.io/rezoom-sql/
 
 ## HTSQL
 http://htsql.org/
-* Aggregates work on collections http://htsql.org/doc/tutorial.html#relating-and-aggregating-data
+* Self-contained aggregates: http://htsql.org/doc/tutorial.html#relating-and-aggregating-data
