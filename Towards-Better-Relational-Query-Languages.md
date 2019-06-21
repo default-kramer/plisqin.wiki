@@ -76,4 +76,4 @@ And of course, coding standards aren't the only way to increase safety. Especial
 
 There's a quote I would like to use here. I think it's from the Racket documentation, but I can't find it right now. So here's the gist... _It is generally good design to have the core essence of your language or library be powerful and unrestricted. Then you can add layers around it to tighten it up if you wish._ If you are designing a relational query language or library, consider 1) joins as values and 2) self-contained aggregates.
 
-(Ironically, Plisqin is due for a major refactoring because I put too many restrictions into its core. Maybe its one of those lessons you have to learn the hard way.)
+(Ironically, Plisqin is due for a major refactoring because I put too many restrictions into its core. Maybe it's one of those lessons you have to learn the hard way.)
