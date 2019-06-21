@@ -35,7 +35,8 @@ Now we can say `(DepartmentName course)`, and if we follow the substitution mode
 ; equals
 (DepartmentName (Department course))
 ; equals
-(scalar (Department course)".DepartmentName")
+(scalar (Department course)
+        ".DepartmentName")
 ; equals
 (scalar (join d "Department" (join-on d".DepartmentId = "course".DepartmentId"))
         ".DepartmentName")
@@ -62,8 +63,17 @@ In Plisqin, that query can be written as follows.
       (select (DepartmentName d))
       (select (max (Credits (Courses/grouped-by d)))" as MaxCourseCredits"))
 ```
-Now our aggregate expression is `(max (Credits (Courses/grouped-by d)))`. Even though we skipped some definitions, this already reads pretty well: "the maximum of the credits of the Courses grouped by Department." The expression is "self-contained"; its meaning does not depend on external context. This is a big win for composability. We could even define a function `(MaxCourseCredits d)` to return that expression.
+Now our aggregate expression is `(max (Credits (Courses/grouped-by d)))`. Even though we skipped some definitions, this already reads pretty well: "the maximum of the credits of the Courses grouped by Department." The expression is self-contained; its meaning does not depend on external context. This is a big win for composability. We could even define a function `(MaxCourseCredits d)` to return that expression.
 
-_OK, but how does it work?_ Good question. The short answer is that `(Courses/grouped-by d)` returns a "grouped join." Plisqin recognizes grouped joins inside aggregates and does the right thing. The long answer is here: https://docs.racket-lang.org/plisqin/layer0.html#%28part._injections%29
+_OK, but how does it work?_ Good question. The short answer is that `(Courses/grouped-by d)` returns a _grouped join_. Plisqin recognizes grouped joins inside aggregates and does the right thing. The long answer is here: https://docs.racket-lang.org/plisqin/layer0.html#%28part._injections%29
 
-Plisqin's implementation of self-contained aggregates relies on joins-as-values, but this does not have to be the case. See for example [Slick's implementation](http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.) or [HTSQL's implementation](http://htsql.org/doc/tutorial.html#relating-and-aggregating-data).
+(Note that Plisqin's implementation of self-contained aggregates relies on joins-as-values, but this does not have to be the case. See for example [Slick's implementation](http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.) or [HTSQL's implementation](http://htsql.org/doc/tutorial.html#relating-and-aggregating-data).)
+
+# Great Power, Great Responsibility?
+You might be thinking _Joins hiding inside scalars? That seems dangerous._ You're right - without any safeguards, you could easily write an unmaintainable mess of incorrect and inefficient queries. But even a simple coding standard can go a long way. One of my personal rules is that "scalars may not contain plural joins". For example, a function `(DepartmentName course)` is allowed because each Course has exactly one Department. A function `(CourseName department)` would not be allowed because joining from Department to Course is plural - it would increase the cardinality of the result set.
+
+And of course, coding standards aren't the only way to increase safety. Especially so in Racket - you could use its great contract system, or you could even make your own language. Using Typed Racket might also possible.
+
+There's a quote I would like to use here. I think it's from the Racket documentation, but I can't find it right now. So here's the gist... _It is generally good design to have the core essence of your language or library be powerful and unrestricted. Then you can add layers around it to tighten it up if you wish._ If you are designing a relational query language or library, consider 1) joins as values and 2) self-contained aggregates.
+
+(Ironically, Plisqin is due for a major refactoring because I put too many restrictions into its core. Maybe its one of those lessons you have to learn the hard way.)
