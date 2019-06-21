@@ -28,7 +28,7 @@ https://github.com/jkk/honeysql
 ## Slick (Scala)
 http://slick.lightbend.com/
 * Statically typed
-* Self-contained aggregates: http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.
+* Self-contained aggregates: [http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.](http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.)
 * Schema is required
 
 ## Rezoom.SQL (F#)
