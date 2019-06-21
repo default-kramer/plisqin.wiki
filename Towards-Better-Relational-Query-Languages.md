@@ -65,7 +65,7 @@ In Plisqin, that query can be written as follows.
 ```
 Now our aggregate expression is `(max (Credits (Courses/grouped-by d)))`. Even though we skipped some definitions, this already reads pretty well: "the maximum of the credits of the Courses grouped by Department." The expression is self-contained; its meaning does not depend on external context. This is a big win for composability. We could even define a function `(MaxCourseCredits d)` to return that expression.
 
-_OK, but how does it work?_ Good question. The short answer is that `(Courses/grouped-by d)` returns a _grouped join_. Plisqin recognizes grouped joins inside aggregates and does the right thing. The long answer is here: https://docs.racket-lang.org/plisqin/layer0.html#%28part._injections%29
+_OK, but how does it work?_ Good question. The short answer is that `(Courses/grouped-by d)` returns a **grouped join**. Plisqin recognizes grouped joins inside aggregates and does the right thing. The long answer is here: https://docs.racket-lang.org/plisqin/layer0.html#%28part._injections%29
 
 (Note that Plisqin's implementation of self-contained aggregates relies on joins-as-values, but this does not have to be the case. See for example [Slick's implementation](http://slick.lightbend.com/doc/3.3.1/sql-to-slick.html#aggregations-max-etc.) or [HTSQL's implementation](http://htsql.org/doc/tutorial.html#relating-and-aggregating-data).)
 
